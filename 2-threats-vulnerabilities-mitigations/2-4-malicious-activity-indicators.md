@@ -166,7 +166,7 @@ W teorii, zarówno firewall jak i tego typu systemy, są w stanie zabezpieczyć 
 
 Na egzaminie te ataki pojawiają się zwykle w scenariuszach z fragmentem logu, adresem URL albo danymi wpisanymi w formularz. Warto więc zapamiętać, **jak wygląda ślad** każdego z nich.
 ## Injection
-**Atak typu *injection* (wstrzykiwanie) polega na umieszczeniu w danych wejściowych fragmentu kodu lub polecenia, które aplikacja wykona tak, jakby było częścią jej własnej logiki.** Dzieje się tak, gdy program łączy dane od użytkownika bezpośrednio z zapytaniem do bazy, poleceniem systemowym czy innym interpretowanym tekstem, zamiast traktować je wyłącznie jako dane.
+**Atak typu *injection* (wstrzykiwanie) polega na przemyceniu w danych wejściowych fragmentu kodu lub polecenia, które aplikacja wykona tak, jakby było częścią jej własnej logiki.** Dzieje się tak, gdy program skleja dane od użytkownika bezpośrednio z zapytaniem do bazy, poleceniem systemowym czy innym interpretowanym tekstem, zamiast traktować je wyłącznie jako dane.
 
 Najważniejsze odmiany:
 - ***SQL injection*** (SQLi) – dane wpisane w formularz trafiają do zapytania SQL (ang. *Structured Query Language*, język zapytań do baz danych). Klasycznym przykładem jest wpisanie w polu logowania `' OR '1'='1`, które zmienia warunek w zapytaniu tak, że zawsze jest prawdziwy. Skutek: logowanie bez hasła albo odczyt całej bazy.
@@ -264,7 +264,7 @@ Ponieważ każde konto dostaje tylko jedną lub dwie błędne próby, atak **omi
 
 **Jak się bronić:** MFA, zakaz popularnych i przewidywalnych haseł (listy haseł zakazanych), monitorowanie nieudanych logowań w skali całej organizacji, a nie pojedynczego konta.
 ## Brute force
-***Brute force*** to **atak, w którym napastnik sprawdza po kolei wszystkie możliwe kombinacje znaków, aż trafi na właściwe hasło**. Zawsze prowadzi do celu, ale czas zależy od długości i złożoności hasła: krótkie hasło złożone z samych cyfr można złamać w ułamku sekundy, a złamanie długiego hasła wielowyrazowego jest w praktyce niewykonalne.
+***Brute force*** to **atak, w którym napastnik sprawdza po kolei wszystkie możliwe kombinacje znaków, aż trafi na właściwe hasło**. Działa zawsze, pytanie tylko, jak długo: krótkie hasło złożone z samych cyfr łamie się w ułamku sekundy, a długie hasło wielowyrazowe – w praktyce nigdy.
 
 Ważne jest rozróżnienie:
 - **atak *online*** – próby logowania wykonywane bezpośrednio na działającym systemie (formularz logowania, VPN, RDP). Spowalnia go sieć, a zatrzymują limity prób i blokada konta.
