@@ -160,13 +160,13 @@ Bardziej wysublimowaną metodą jest stosowanie systemów prewencyjnych, takich 
 
 W teorii, zarówno firewall jak i tego typu systemy, są w stanie zabezpieczyć nas przed złośliwym oprogramowaniem, nawet jeśli bazy aplikacji antywirusowych nie posiadają jeszcze aktualnych sygnatur (np. w przypadku całkowicie nowego wirusa). Zaletą tych systemów jest fakt, że analizują one to co dzieje się w sieci, a nie to jak zbudowane jest oprogramowanie.
 
-**Pamiętajmy o regularnym wykonywaniu kopii zapasowych (ang. *backup*) naszych najważniejszych danych**. Kiedy wszystkie powyższe metody zawiodą, przynajmniej będziemy w stanie odzyskać cenne dla nas informacje. W myśl zasady: *nie trzymaj wszystkich jaj w jednym koszyku*, powinniśmy również przechowywać nasze backupy w różnych, niezależnych od siebie miejscach (np. zewnętrzny dysk SSD, który zazwyczaj nie jest podłączony do żadnej z naszych stacji roboczych).
+**Pamiętajmy o regularnym wykonywaniu kopii zapasowych (ang. *backup*) naszych najważniejszych danych**. Kiedy wszystkie powyższe metody zawiodą, przynajmniej będziemy w stanie odzyskać cenne dla nas informacje. W myśl zasady: *nie trzymaj wszystkich jajek w jednym koszyku*, powinniśmy również przechowywać nasze backupy w różnych, niezależnych od siebie miejscach (np. zewnętrzny dysk SSD, który zazwyczaj nie jest podłączony do żadnej z naszych stacji roboczych).
 # Application attacks
-**Ataki na aplikacje** wykorzystują błędy w sposobie, w jaki program przyjmuje, sprawdza i przetwarza dane. Najczęściej chodzi o aplikacje webowe, ale te same mechanizmy dotyczą programów na komputerach, telefonach czy urządzeniach IoT. Wspólny mianownik jest prosty: **aplikacja ufa danym, którym nie powinna ufać**, albo pozwala użytkownikowi zrobić coś, do czego nie ma uprawnień.
+**Ataki na aplikacje** wykorzystują błędy w sposobie, w jaki program przyjmuje, sprawdza i przetwarza dane. Najczęściej chodzi o aplikacje webowe, ale te same mechanizmy dotyczą programów na komputerach, telefonach czy urządzeniach IoT. Łączy je jedno: **aplikacja ufa danym, którym nie powinna ufać**, albo pozwala użytkownikowi zrobić coś, do czego nie ma uprawnień.
 
 Na egzaminie te ataki pojawiają się zwykle w scenariuszach z fragmentem logu, adresem URL albo danymi wpisanymi w formularz. Warto więc zapamiętać, **jak wygląda ślad** każdego z nich.
 ## Injection
-**Atak typu *injection* (wstrzykiwanie) polega na przemyceniu w danych wejściowych fragmentu kodu lub polecenia, które aplikacja wykona tak, jakby było częścią jej własnej logiki.** Dzieje się tak, gdy program skleja dane od użytkownika bezpośrednio z zapytaniem do bazy, poleceniem systemowym czy innym interpretowanym tekstem, zamiast traktować je wyłącznie jako dane.
+**Atak typu *injection* (wstrzykiwanie) polega na umieszczeniu w danych wejściowych fragmentu kodu lub polecenia, które aplikacja wykona tak, jakby było częścią jej własnej logiki.** Dzieje się tak, gdy program łączy dane od użytkownika bezpośrednio z zapytaniem do bazy, poleceniem systemowym czy innym interpretowanym tekstem, zamiast traktować je wyłącznie jako dane.
 
 Najważniejsze odmiany:
 - ***SQL injection*** (SQLi) – dane wpisane w formularz trafiają do zapytania SQL (ang. *Structured Query Language*, język zapytań do baz danych). Klasycznym przykładem jest wpisanie w polu logowania `' OR '1'='1`, które zmienia warunek w zapytaniu tak, że zawsze jest prawdziwy. Skutek: logowanie bez hasła albo odczyt całej bazy.
@@ -181,7 +181,7 @@ Najważniejsze odmiany:
 ## Buffer overflow
 **Przepełnienie bufora** (ang. *buffer overflow*) to **zapisanie do obszaru pamięci (bufora) większej ilości danych, niż program na nie przewidział**. Nadmiarowe dane nadpisują sąsiednią pamięć, w tym informacje sterujące działaniem programu. Mechanizm tej podatności opisuje szczegółowo punkt [2.3 Buffer overflow](2-3-vulnerability-types.md#buffer-overflow). Tutaj skupiamy się na ataku i jego śladach.
 
-Atakujący wysyła specjalnie przygotowane, zbyt długie dane, np. bardzo długi ciąg w polu formularza, nagłówku HTTP czy pliku. W najprostszym przypadku program się zawiesza (odmowa usługi). W gorszym atakujący podmienia adres powrotu funkcji i przejmuje sterowanie programem, czyli **zdalnie wykonuje własny kod** (ang. *Remote Code Execution*, RCE).
+Atakujący wysyła specjalnie przygotowane, zbyt długie dane, np. bardzo długi ciąg w polu formularza, nagłówku HTTP czy pliku. W najprostszym przypadku program przestaje działać (odmowa usługi). W poważniejszym atakujący podmienia adres powrotu funkcji i przejmuje sterowanie programem, czyli **zdalnie wykonuje własny kod** (ang. *Remote Code Execution*, RCE).
 
 **Jak to rozpoznać:** nagłe awarie i restarty usługi, wpisy o naruszeniu ochrony pamięci (np. *segmentation fault*, *access violation*), w logach bardzo długie ciągi powtarzających się znaków (np. `AAAAAAAA…`) albo nietypowe bajty w danych wejściowych.
 
@@ -248,23 +248,23 @@ W teorii kolizje istnieją w każdej funkcji skrótu, bo skrót ma stałą dług
 ## Birthday
 **Atak urodzinowy** (ang. *birthday attack*) to **sposób na znalezienie kolizji skrótu znacznie szybciej, niż wynikałoby to z intuicji**. Nazwa pochodzi od paradoksu urodzin: wystarczą 23 osoby w jednym pokoju, żeby prawdopodobieństwo, że dwie z nich obchodzą urodziny tego samego dnia, przekroczyło 50%.
 
-Ta sama matematyka działa dla skrótów. Atakujący nie szuka pliku o z góry zadanym skrócie, tylko **dowolnej pary** plików o identycznym skrócie, a to jest dużo łatwiejsze. Dla skrótu o długości *n* bitów wystarczy wygenerować około 2^(n/2) wariantów, a nie 2^n. Skrót 128-bitowy (MD5) daje więc w praktyce odporność rzędu zaledwie 2^64 prób.
+Ta sama matematyka działa dla skrótów. Atakujący nie szuka pliku o z góry zadanym skrócie, tylko **dowolnej pary** plików o identycznym skrócie, a to jest znacznie łatwiejsze. Dla skrótu o długości *n* bitów wystarczy wygenerować około 2^(n/2) wariantów, a nie 2^n. Skrót 128-bitowy (MD5) daje więc w praktyce odporność rzędu zaledwie 2^64 prób.
 
 Przykład: atakujący przygotowuje setki wersji uczciwej umowy i setki wersji nieuczciwej (różniących się np. spacjami), aż znajdzie parę o tym samym skrócie. Ofiara podpisuje cyfrowo wersję uczciwą, a podpis pasuje także do nieuczciwej.
 
 **Jak się bronić:** dłuższe skróty (np. SHA-256, gdzie 2^128 prób jest poza zasięgiem), nowoczesne algorytmy oraz **sól kryptograficzna** (ang. *salt*) przy przechowywaniu haseł.
 # Password attacks
-**Ataki na hasła** pozostają jednym z najczęstszych sposobów przejęcia konta, bo wiele osób wciąż używa słabych haseł albo tego samego hasła w wielu serwisach. Egzamin wymienia dwie techniki, ale warto znać też ich bliskich krewnych: **atak słownikowy** (ang. *dictionary attack*), **tęczowe tablice** (ang. *rainbow tables*) i ***credential stuffing***, czyli logowanie się w kolejnych serwisach parami login–hasło wykradzionymi z innych wycieków.
+**Ataki na hasła** pozostają jednym z najczęstszych sposobów przejęcia konta, bo wiele osób wciąż używa słabych haseł albo tego samego hasła w wielu serwisach. Egzamin wymienia dwie techniki, ale warto znać też techniki pokrewne: **atak słownikowy** (ang. *dictionary attack*), **tęczowe tablice** (ang. *rainbow tables*) i ***credential stuffing***, czyli logowanie się w kolejnych serwisach parami login–hasło wykradzionymi z innych wycieków.
 ## Spraying
 ***Password spraying*** to **atak, w którym napastnik próbuje jednego lub kilku popularnych haseł na bardzo wielu kontach jednocześnie**, zamiast wielu haseł na jednym koncie. Przykładowo: hasło `Zima2026!` sprawdzane po kolei na 5000 kontach w firmie, a po godzinie hasło `Grudzien2026!`.
 
-Ponieważ każde konto dostaje tylko jedną lub dwie błędne próby, atak **omija mechanizm blokady konta** (ang. *account lockout*). Wystarczy jednak, że kilka osób w firmie użyło przewidywalnego hasła, a napastnik ma już dostęp.
+Ponieważ każde konto dostaje tylko jedną lub dwie błędne próby, atak **omija mechanizm blokady konta** (ang. *account lockout*). Wystarczy jednak, że kilka osób w firmie użyło przewidywalnego hasła, aby napastnik uzyskał dostęp.
 
 **Jak to rozpoznać:** wiele nieudanych logowań na **różne konta** z jednego adresu IP lub małej grupy adresów, mniej więcej w tym samym czasie i z tym samym hasłem.
 
 **Jak się bronić:** MFA, zakaz popularnych i przewidywalnych haseł (listy haseł zakazanych), monitorowanie nieudanych logowań w skali całej organizacji, a nie pojedynczego konta.
 ## Brute force
-***Brute force*** to **atak, w którym napastnik sprawdza po kolei wszystkie możliwe kombinacje znaków, aż trafi na właściwe hasło**. Działa zawsze, pytanie tylko, jak długo: krótkie hasło złożone z samych cyfr łamie się w ułamku sekundy, a długie hasło wielowyrazowe – w praktyce nigdy.
+***Brute force*** to **atak, w którym napastnik sprawdza po kolei wszystkie możliwe kombinacje znaków, aż trafi na właściwe hasło**. Zawsze prowadzi do celu, ale czas zależy od długości i złożoności hasła: krótkie hasło złożone z samych cyfr można złamać w ułamku sekundy, a złamanie długiego hasła wielowyrazowego jest w praktyce niewykonalne.
 
 Ważne jest rozróżnienie:
 - **atak *online*** – próby logowania wykonywane bezpośrednio na działającym systemie (formularz logowania, VPN, RDP). Spowalnia go sieć, a zatrzymują limity prób i blokada konta.
@@ -293,7 +293,7 @@ Może to oznaczać przejęcie hasła albo kradzież ciasteczka sesyjnego (*sessi
 ## Blocked content
 **Blokada treści** (ang. *blocked content*) to wskaźnik, który działa w dwie strony:
 - **zabezpieczenia blokują coś podejrzanego** – firewall, serwer proxy, filtr poczty czy antywirus zatrzymuje próbę połączenia ze znanym złośliwym adresem albo pobrania szkodliwego pliku. Pojedyncza blokada to sukces obrony, ale seria blokad z jednego komputera sugeruje, że jest już zainfekowany i próbuje skontaktować się z serwerem atakującego (ang. *command and control*, C2);
-- **złośliwe oprogramowanie blokuje zabezpieczenia** – szkodnik uniemożliwia aktualizację systemu lub antywirusa, blokuje dostęp do stron producentów oprogramowania zabezpieczającego albo wyłącza narzędzia diagnostyczne. Jeśli komputer nagle „nie może” pobrać łatek, warto sprawdzić dlaczego.
+- **złośliwe oprogramowanie blokuje zabezpieczenia** – szkodnik uniemożliwia aktualizację systemu lub antywirusa, blokuje dostęp do stron producentów oprogramowania zabezpieczającego albo wyłącza narzędzia diagnostyczne. Jeśli komputer nagle nie może pobrać łatek, warto ustalić przyczynę.
 ## Impossible travel
 ***Impossible travel*** (dosłownie: niemożliwa podróż) to **logowania na to samo konto z miejsc tak odległych, że nikt nie zdążyłby przemieścić się między nimi w tak krótkim czasie**. Przykład: logowanie z Warszawy o 9:00, a o 9:20 z Singapuru.
 
